@@ -4,7 +4,8 @@ Deadline: 7 Jan 2027, 11:59 PM IST (9:29 PM Istanbul). Registration closes 31 De
 
 ## Form fields (ready to paste)
 
-- **Track:** 05 Research and knowledge work
+- **Problem statement:** 05 Research and knowledge work
+- **Track:** 01 Best agent for a real job (the guide lists Omega for this track; Quote Lock does not use Omega)
 - **Project name:** Quote Lock
 - **One-line pitch:** An agent that checks every quote in an article against the interview transcript and refuses to approve anything a real line doesn't support.
 - **Problem:** Misquotes put words in real people's mouths. AI drafting tools make it easy to paraphrase inside quotation marks. Editors check quotes by hand, if at all.
