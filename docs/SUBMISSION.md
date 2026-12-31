@@ -5,11 +5,11 @@ Deadline: 7 Jan 2027, 11:59 PM IST (9:29 PM Istanbul). Registration closes 31 De
 ## Form fields (ready to paste)
 
 - **Problem statement:** 05 Research and knowledge work
-- **Track:** 01 Best agent for a real job (the guide lists Omega for this track; Quote Lock does not use Omega)
+- **Track:** 01 Best agent for a real job. Omega: `omega/run.mjs` runs each quote as a journaled step of an Omega durable task, so a run stopped halfway finishes when it is run again (README, "Omega" section).
 - **Project name:** Quote Lock
 - **One-line pitch:** An agent that checks every quote in an article against the interview transcript and refuses to approve anything a real line doesn't support.
 - **Problem:** Misquotes put words in real people's mouths. AI drafting tools make it easy to paraphrase inside quotation marks. Editors check quotes by hand, if at all.
-- **Stack:** Python 3.11+, Anthropic Claude (`claude-opus-5-5`, tool use, optional), Future AGI traceAI (`fi-instrumentation-otel`, `traceAI-anthropic`), Future AGI `ai-evaluation` (evals + guardrail scanners), OpenTelemetry.
+- **Stack:** Python 3.11+, Future AGI Omega (`@future-agi/omega-core` durable task journal, Node.js 22.18+), Anthropic Claude (`claude-opus-5-5`, tool use, optional), Future AGI traceAI (`fi-instrumentation-otel`, `traceAI-anthropic`), Future AGI `ai-evaluation` (evals + guardrail scanners), OpenTelemetry.
 - **How it avoids hallucinating:** paste `docs/HALLUCINATION.md`.
 - **Future AGI screenshots:** `docs/screenshots/trace_C10.png`, `trace_C07.png`, `evals_v2_cases.png`, plus the before/after pair for the +10 bonus: `evals_v0_stress_before_fix001.png` with `evals_v2_stress_cases.png`, and `trace_C10_before_fix002.png` with `trace_C10.png`. Explanation in `docs/FIXLOG.md`.
 - **Demo video:** record from `docs/DEMO_SCRIPT.md` (2:40).

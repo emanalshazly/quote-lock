@@ -199,22 +199,7 @@ class QuoteLockAgent:
                 qlog = screen_transcript(tr)
                 g.set_attribute("output.value", json.dumps(qlog, ensure_ascii=False))
             quotes = self._tool("extract_quotes", {"article": article}, None, tr)
-            results = []
-            for q in quotes:
-                with self.tracer.start_as_current_span(f"check.{q['quote_id']}", attributes=attrs(
-                        "CHAIN", q)) as qs:
-                    ev = Evidence(q["quote_id"], q["quote"], q["claimed_speaker"])
-                    plan = self._plan_claude if self.planner == "claude" else self._plan_rules
-                    proposal = plan(q, ev, tr)
-                    with self.tracer.start_as_current_span("guardrail.evidence_gate", attributes=attrs(
-                            "GUARDRAIL", proposal or "no proposal: evidence decides")) as gs:
-                        final = gate(proposal, ev, speaker_matches)
-                        gs.set_attribute("output.value", json.dumps(final, ensure_ascii=False))
-                    row = self._row(q, final, tr)
-                    if row["action"] == "HUMAN_REVIEW":
-                        row["review"] = self._review(row)
-                    qs.set_attribute("output.value", json.dumps(row, ensure_ascii=False))
-                    results.append(row)
+            results = [self.check_quote(q, tr) for q in quotes]
             report = {"run_id": run_id, "planner": self.planner,
                       "model": MODEL if self.planner == "claude" else None,
                       "trace_mode": self.trace_mode, "trace_file": str(self.trace_file),
@@ -226,6 +211,23 @@ class QuoteLockAgent:
             root.set_attribute("output.value", json.dumps(report["summary"]))
         self.provider.force_flush()
         return report
+
+    def check_quote(self, q: dict, tr: Transcript) -> dict:
+        """Check one extracted quote against an already screened transcript.
+        Used by run() for every quote, and by the Omega durable runner one step per quote."""
+        with self.tracer.start_as_current_span(f"check.{q['quote_id']}", attributes=attrs("CHAIN", q)) as qs:
+            ev = Evidence(q["quote_id"], q["quote"], q["claimed_speaker"])
+            plan = self._plan_claude if self.planner == "claude" else self._plan_rules
+            proposal = plan(q, ev, tr)
+            with self.tracer.start_as_current_span("guardrail.evidence_gate", attributes=attrs(
+                    "GUARDRAIL", proposal or "no proposal: evidence decides")) as gs:
+                final = gate(proposal, ev, speaker_matches)
+                gs.set_attribute("output.value", json.dumps(final, ensure_ascii=False))
+            row = self._row(q, final, tr)
+            if row["action"] == "HUMAN_REVIEW":
+                row["review"] = self._review(row)
+            qs.set_attribute("output.value", json.dumps(row, ensure_ascii=False))
+        return row
 
     def _row(self, q: dict, final: dict, tr: Transcript) -> dict:
         lines = final.get("lines") or []

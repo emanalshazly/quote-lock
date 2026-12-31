@@ -4,3 +4,6 @@ __pycache__/
 .pytest_cache/
 *.pyc
 reports/web/
+node_modules/
+.omega/
+reports/omega/

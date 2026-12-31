@@ -75,17 +75,47 @@ python -m quote_lock.web
 # 5) real transcript files work too: .srt, .vtt (Zoom/Teams), .txt (Otter, "[00:01:02] Name: text")
 python -m quote_lock check --article data/article_draft.md --transcript data/samples/interview_zoom.vtt
 
-# 6) turn a trace into an HTML page / PNG
+# 6) as an Omega durable task: stop it halfway (Ctrl+C), run the same command again, and it finishes
+(cd omega && npm install)            # Node.js 22.18 or later
+node omega/run.mjs --article data/article_draft.md --transcript data/transcript_port_ellery.jsonl
+
+# 7) turn a trace into an HTML page / PNG
 python tools/trace_view.py reports/evals/mine/traces/C10.jsonl --png c10.png
 
-# 7) unit tests (include a scripted run of the Claude planner, no key needed)
+# 8) unit tests (include a scripted run of the Claude planner, no key needed)
 pytest -q
+(cd omega && npm test)                # stop-after-3 then resume, same 10 verdicts
 ```
 
 For a stronger Future AGI faithfulness judge (NLI model instead of word overlap): `pip install "ai-evaluation[nli]"`, then `python evals/run_evals.py --require-nli`. It downloads `cross-encoder/nli-deberta-v3-base` from Hugging Face on first run; every eval report says which judge it used.
 
 To use Claude as the planner: `ant auth login` (or set `ANTHROPIC_API_KEY` in `.env`) and add `--planner claude`.
 To send traces to the Future AGI dashboard: set `FI_API_KEY` and `FI_SECRET_KEY`.
+
+## Omega: stop it halfway and it still finishes
+
+`omega/run.mjs` runs Quote Lock as an [Omega](https://github.com/future-agi/omega) durable task (`runOmegaDurableTaskEpoch` from `@future-agi/omega-core`). Each quote is one journaled `activity` step, checked by the same Python agent through `quote_lock/omega_bridge.py`, with the same tools, evidence gate, Future AGI guardrail and traceAI spans. Omega's `FileOmegaDurableTaskJournalStore` (`.omega/quote-lock/journal.jsonl`) records every step before and after it runs.
+
+- Stop the run at any point (Ctrl+C, a crash, a closed laptop). Run the same command again.
+- `planOmegaDurableTaskRecovery` reads the journal and reports how many quotes are done; the checked quotes are replayed from the journal, not checked again, and the run finishes the rest.
+- A quote that was mid-check when the process died is checked again. That is safe because a check only reads files.
+- The same article and transcript give the same task id, so nothing needs to be remembered between runs. `--fresh` starts over; `--task NAME` picks a name.
+
+```
+$ node omega/run.mjs --article data/article_draft.md --transcript data/transcript_port_ellery.jsonl
+Starting task quote-lock-4e97ce0e9150: 10 quotes, planner rules, jsonl transcript.
+  Q1  APPROVED EXACT              line 7 [00:00:42] Dalia Voss
+  ...
+  Q4  EDITOR   MINOR_DRIFT        line 15 [00:01:47] Dalia Voss
+^C
+$ node omega/run.mjs --article data/article_draft.md --transcript data/transcript_port_ellery.jsonl
+Resuming task quote-lock-4e97ce0e9150: 4 of 10 quotes already checked, next check-Q5.
+  Q5  BLOCKED  MEANING_CHANGED    line 18 [00:02:12] Tomas Reyhan
+  ...
+succeeded: 2 approved, 2 need an editor, 6 blocked (6 checked now, 4 replayed from the Omega journal).
+```
+
+`omega/test.mjs` kills a run after 3 quotes, resumes it, and checks that the verdicts match a full run. The Omega runner queues grey cases for an editor (the report marks them `PENDING`); the terminal and web demo are where an editor approves them.
 
 ## Results
 
@@ -105,6 +135,7 @@ How it avoids hallucinating: see [docs/HALLUCINATION.md](docs/HALLUCINATION.md).
 ## Limits (honest list)
 
 - The test cases are written by the author, not taken from real newsrooms.
+- The Omega runner uses Omega's durable task journal from `@future-agi/omega-core`; it does not use an Omega LLM agent or Omega Studio. The planner is still the Python rules planner or Claude.
 - The Claude planner is tested with a scripted fake client (`tests/test_agent.py`); live Claude runs need an API key.
 - Local `faithfulness` uses a word-overlap fallback unless `ai-evaluation[nli]` is installed; it misses number swaps (C06, S06) and one speaker swap (S08). The agent's own number and speaker checks catch those. The NLI judge is wired in but has not been run yet.
 - The sample SRT/VTT/TXT files are the same synthetic interview converted to each format, not real exports from those tools.
@@ -124,7 +155,8 @@ Safety rules for real files: each subtitle cue is scanned by the Future AGI guar
 
 ```
 quote_lock/      agent.py (loop, planners), tools.py, verdict.py (evidence gate), transcript.py, importers.py,
-                 tracing.py, report.py, web.py + web_page.html (local demo)
+                 tracing.py, report.py, web.py + web_page.html (local demo), omega_bridge.py
+omega/           run.mjs (Omega durable task, one step per quote), test.mjs, package.json
 data/            synthetic transcript (JSONL), article draft, samples/ (same interview as SRT, VTT, TXT)
 evals/           cases.json (10), stress_cases.json (8), holdout_cases.json (5), run_evals.py
 reports/evals/   v0-* (before fixes) and v2-* (after), each with eval_results.json, eval_report.md, traces/

@@ -1,0 +1,14 @@
+{
+  "name": "quote-lock-omega",
+  "private": true,
+  "type": "module",
+  "description": "Quote Lock as an Omega durable task: stop it halfway, run it again, and it finishes.",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "demo": "node run.mjs --article ../data/article_draft.md --transcript ../data/transcript_port_ellery.jsonl",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.17.3"
+  }
+}
