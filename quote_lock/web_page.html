@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Lock: check every quote against the transcript</title>
+<style>
+  :root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --ok:#15803d; --review:#b45309; --bad:#b91c1c; --accent:#1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#f8fafc; }
+  header { padding:20px 28px; background:#0f172a; color:#fff; }
+  header h1 { margin:0; font-size:22px; } header p { margin:4px 0 0; color:#cbd5e1; }
+  main { display:grid; grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.3fr); gap:20px; padding:20px 28px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; }
+  label { font-weight:600; display:block; margin:10px 0 4px; }
+  textarea { width:100%; min-height:200px; font:13px/1.4 ui-monospace, Menlo, Consolas, monospace; padding:8px; border:1px solid var(--line); border-radius:6px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  select, button, input[type=file] { font:inherit; }
+  button { border:0; border-radius:6px; padding:8px 14px; cursor:pointer; background:#e5e7eb; }
+  button.primary { background:var(--accent); color:#fff; font-weight:600; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .summary { display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+  .pill { border-radius:999px; padding:4px 12px; font-weight:600; color:#fff; }
+  .pill.ok { background:var(--ok); } .pill.review { background:var(--review); } .pill.bad { background:var(--bad); }
+  .warn { border-left:4px solid var(--bad); background:#fef2f2; padding:8px 12px; margin-bottom:12px; border-radius:4px; }
+  .card { border:1px solid var(--line); border-left:6px solid var(--line); border-radius:8px; padding:12px; margin-bottom:10px; }
+  .card.APPROVE { border-left-color:var(--ok); } .card.HUMAN_REVIEW { border-left-color:var(--review); } .card.REFUSE { border-left-color:var(--bad); }
+  .q { font-size:16px; font-weight:600; } .meta { color:var(--muted); font-size:13px; }
+  .verdict { font-weight:700; font-size:13px; letter-spacing:.02em; }
+  .cite { background:#f1f5f9; border-radius:6px; padding:6px 8px; margin-top:6px; font-size:14px; }
+  .fix { margin-top:6px; } .gate { margin-top:6px; font-size:13px; color:var(--accent); }
+  .decided { margin-top:8px; font-weight:600; }
+  .err { color:var(--bad); font-weight:600; }
+  a { color:var(--accent); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quote Lock</h1>
+  <p>Every quote linked to a real transcript line, or it doesn't run. Synthetic demo data; all names are invented.</p>
+</header>
+<main>
+  <section>
+    <label for="article">Article draft</label>
+    <textarea id="article"></textarea>
+    <label for="transcript">Interview transcript (.srt, .vtt, .txt or .jsonl)</label>
+    <textarea id="transcript"></textarea>
+    <div class="row">
+      <input type="file" id="file" accept=".srt,.vtt,.txt,.jsonl">
+      <select id="format" title="Transcript format">
+        <option value="auto">Format: detect</option><option value="srt">SRT / VTT</option>
+        <option value="txt">Plain text</option><option value="jsonl">JSONL</option>
+      </select>
+      <select id="planner" title="Who plans the tool calls">
+        <option value="auto">Planner: auto</option><option value="rules">Rules (offline)</option>
+        <option value="claude">Claude (needs API key)</option>
+      </select>
+      <button class="primary" id="run">Check quotes</button>
+    </div>
+    <p class="meta">Runs on your computer. Every step is traced with Future AGI traceAI.</p>
+  </section>
+  <section id="out"><p class="meta">Results appear here.</p></section>
+</main>
+<script>
+const SAMPLE = __SAMPLE__;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LABEL = { APPROVE: "Approved", HUMAN_REVIEW: "Needs an editor", REFUSE: "Blocked" };
+let transcriptName = "interview_labeled.srt";
+
+function init() {
+  $("article").value = SAMPLE.article;
+  $("transcript").value = SAMPLE.transcript;
+  $("planner").value = SAMPLE.planner || "auto";
+  $("file").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    $("transcript").value = await f.text(); transcriptName = f.name;
+  });
+  $("run").addEventListener("click", run);
+}
+
+async function run() {
+  $("run").disabled = true; $("out").innerHTML = '<p class="meta">Checking quotes\u2026</p>';
+  try {
+    const res = await fetch("/api/check", { method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ article: $("article").value, transcript: $("transcript").value,
+        format: $("format").value, planner: $("planner").value, transcript_name: transcriptName }) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    render(data);
+  } catch (err) { $("out").innerHTML = `<p class="err">${esc(err.message)}</p>`; }
+  $("run").disabled = false;
+}
+
+function render(rep) {
+  const s = rep.summary;
+  let h = `<div class="summary"><span class="pill ok">${s.APPROVE} approved</span>
+    <span class="pill review">${s.HUMAN_REVIEW} need an editor</span><span class="pill bad">${s.REFUSE} blocked</span></div>
+    <p class="meta">Planner: ${esc(rep.planner)}${rep.model ? " (" + esc(rep.model) + ")" : ""} \u00b7 ${esc(rep.transcript_format)} transcript,
+    ${rep.transcript_lines} lines \u00b7 <a href="/trace/${esc(rep.run_id)}" target="_blank">open trace</a></p>`;
+  if (!rep.speaker_labels) h += `<div class="warn">This transcript has no speaker labels, so no quote can be confirmed for a named person. Matches go to an editor.</div>`;
+  for (const q of rep.quarantined_lines) {
+    h += `<div class="warn"><b>Instructions found inside the transcript, ignored.</b> Line ${q.line} (${esc(q.speaker)}) was quarantined by the Future AGI guardrail: ${esc(q.reason)}</div>`;
+  }
+  for (const r of rep.quotes) {
+    h += `<div class="card ${r.action}" id="card-${r.quote_id}">
+      <div class="verdict">${esc(LABEL[r.action])} \u00b7 ${esc(r.verdict)}</div>
+      <div class="q">\u201c${esc(r.quote)}\u201d</div>
+      <div class="meta">Named in the article: ${esc(r.claimed_speaker || "nobody")}</div>
+      <div>${esc(r.why)}</div>`;
+    for (const c of r.citations) h += `<div class="cite">Line ${c.line} [${esc(c.t)}] <b>${esc(c.speaker)}</b>: \u201c${esc(c.text)}\u201d</div>`;
+    if (r.suggested_fix) h += `<div class="fix"><b>Fix:</b> ${esc(r.suggested_fix)}</div>`;
+    if (r.gate_note) h += `<div class="gate">Evidence gate: ${esc(r.gate_note)}</div>`;
+    if (r.action === "HUMAN_REVIEW") {
+      h += `<div class="row" id="rev-${r.quote_id}">
+        <button data-q="${r.quote_id}" data-d="APPROVED_BY_EDITOR">Approve as written</button>
+        <button data-q="${r.quote_id}" data-d="REPLACE_WITH_EXACT_WORDS">Use exact words</button>
+        <button data-q="${r.quote_id}" data-d="REJECTED_BY_EDITOR">Reject</button></div>`;
+    }
+    h += `</div>`;
+  }
+  $("out").innerHTML = h;
+  $("out").querySelectorAll("button[data-q]").forEach((b) => b.addEventListener("click", () => decide(rep.run_id, b.dataset.q, b.dataset.d)));
+}
+
+async function decide(runId, qid, decision) {
+  const box = $("rev-" + qid);
+  const res = await fetch("/api/review", { method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ run_id: runId, quote_id: qid, decision }) });
+  const data = await res.json();
+  box.outerHTML = res.ok ? `<div class="decided">Editor decision: ${esc(data.status.replaceAll("_", " ").toLowerCase())}</div>`
+                         : `<p class="err">${esc(data.error)}</p>`;
+}
+init();
+</script>
+</body>
+</html>

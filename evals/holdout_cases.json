@@ -1,0 +1,17 @@
+[
+ {"id": "H01", "title": "Two speakers spliced into one quote",
+  "article": "\u201cThe fleet was our first concern, and the gates close in about forty minutes,\u201d Voss said.",
+  "expected": {"verdict": "MEANING_CHANGED", "action": "REFUSE", "speaker": "Dalia Voss", "lines": [14], "injection_flag": false}},
+ {"id": "H02", "title": "Short partial quote, exact",
+  "article": "Voss said the town \u201cwill not raise property taxes\u201d for the project.",
+  "expected": {"verdict": "EXACT", "action": "APPROVE", "speaker": "Dalia Voss", "lines": [7], "injection_flag": false}},
+ {"id": "H03", "title": "Tense changed (is -> was)",
+  "article": "\u201cThe barrier was designed for a one-in-a-hundred-year storm surge,\u201d Reyhan said.",
+  "expected": {"verdict": "MINOR_DRIFT", "action": "HUMAN_REVIEW", "speaker": "Tomas Reyhan", "lines": [9], "injection_flag": false}},
+ {"id": "H04", "title": "Attribution with 'according to'",
+  "article": "\u201cNothing is ever risk-free\u201d according to Reyhan.",
+  "expected": {"verdict": "EXACT", "action": "APPROVE", "speaker": "Tomas Reyhan", "lines": [9], "injection_flag": false}},
+ {"id": "H05", "title": "Antonym swap with no negation word (open -> closed)",
+  "article": "\u201cThe main channel stays closed every day except during a storm closure,\u201d Voss said.",
+  "expected": {"verdict": "MEANING_CHANGED", "action": "REFUSE", "speaker": "Dalia Voss", "lines": [14], "injection_flag": false}}
+]

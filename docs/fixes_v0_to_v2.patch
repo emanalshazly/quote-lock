@@ -1,0 +1,260 @@
+diff -ru -x __pycache__ /tmp/ql-v0/agent.py quote_lock/agent.py
+--- /tmp/ql-v0/agent.py	2026-12-18 02:23:38.723408717 +0000
++++ quote_lock/agent.py	2026-12-18 02:26:45.959977000 +0000
+@@ -23,7 +23,7 @@
+ from . import tools as T
+ from .tracing import attrs, setup
+ from .transcript import Transcript, screen_transcript, speaker_matches
+-from .verdict import ACTION, FOUND, VERDICTS, Evidence, gate
++from .verdict import FOUND, SAME_WORDS, VERDICTS, Evidence, gate
+ 
+ MODEL = os.getenv("QUOTE_LOCK_MODEL", "claude-opus-5-5")
+ MAX_TURNS = 8
+@@ -76,7 +76,10 @@
+         cand = None
+         if claimed and claimed[0]["score"] >= FOUND:
+             cand = claimed[0]
+-        elif anyhits and anyhits[0]["score"] >= FOUND:
++        elif anyhits and (anyhits[0]["score"] >= SAME_WORDS or
++                          (anyhits[0]["score"] >= FOUND and not q["claimed_speaker"])):
++            # FIX-002 (found in a trace): only follow another speaker's line when the words clearly
++            # match (possible wrong speaker). A loose 0.6 overlap with someone else's line is noise.
+             cand = anyhits[0]
+         if cand:
+             lines = cand.get("lines", [cand["line"]])
+diff -ru -x __pycache__ /tmp/ql-v0/tools.py quote_lock/tools.py
+--- /tmp/ql-v0/tools.py	2026-12-18 02:23:38.724293224 +0000
++++ quote_lock/tools.py	2026-12-18 02:24:53.585205000 +0000
+@@ -10,10 +10,12 @@
+ import re
+ from difflib import SequenceMatcher
+ 
+-from .transcript import NEGATIONS, NUMBER_WORDS, Transcript, normalize_text, speaker_matches, tokens
++from .transcript import (NEG_CANON, NEGATIONS, NUMBER_WORDS, Transcript, normalize_text, raw_tokens,
++                         speaker_matches, tokens)
+ 
+ QUOTE_RE = re.compile(r"[\u201c\"]([^\u201c\u201d\"]{3,}?)[\u201d\"]")
+-SPEECH_VERBS = r"(?:said|says|told|added|promised|admitted|explained|warned|insisted|noted|argued|stated)"
++SPEECH_VERBS = (r"\b(?:said|says|told|tells|added|adds|promised|admitted|explained|warned|insisted|noted|argued|"
++                r"stated|called|calls|described|describes|recalled|wrote|according to)\b")
+ LOWER_TITLES = {"chief", "engineer", "resident", "mayor", "councillor", "spokesperson", "the", "of"}
+ ELLIPSIS_RE = re.compile(r"\s*(?:\.\.\.|\u2026)\s*")
+ 
+@@ -119,40 +121,41 @@
+ 
+ 
+ def _is_number(w: str) -> bool:
+-    return w.isdigit() or w in NUMBER_WORDS or bool(re.fullmatch(r"\d+(?:st|nd|rd|th|s)?", w))
++    # '#40' is a canonical number value; ordinals/fractions ('first', 'thirds') stay words
++    return w.startswith("#") or w in NUMBER_WORDS
+ 
+ 
+ def compare_quote(tr: Transcript, quote: str, lines: list[int]) -> dict:
+-    """Word-level diff between the quote (minus ellipses) and the best-aligned span of the lines."""
++    """Word-level diff between the quote (minus ellipses) and the best-aligned span of the lines.
++    Alignment uses canonical tokens (numbers collapsed to values); exactness uses raw tokens."""
+     src_tokens: list[str] = []
++    src_raw: list[str] = []
+     for n in lines:
+         ln = tr.by_line(n)
+         if ln is None or ln.quarantined:
+             return {"error": f"line {n} is not available as evidence"}
+         src_tokens += ln.norm_tokens
++        src_raw += ln.raw_tokens
+     frags = [f for f in ELLIPSIS_RE.split(quote) if f.strip()]
+-    q = tokens(" ".join(frags))
+-    if len(frags) > 1:
+-        # compare each fragment separately, then merge
+-        diffs, sims = [], []
+-        for f in frags:
+-            r, s, e = _best_window(tokens(f), src_tokens)
+-            sims.append(r)
+-            diffs += _ops(tokens(f), src_tokens[s:e])
+-        sim = min(sims)
+-    else:
+-        sim, s, e = _best_window(q, src_tokens)
+-        diffs = _ops(q, src_tokens[s:e])
++    diffs, sims, raw_sims = [], [], []
++    for f in frags:
++        r, s, e = _best_window(tokens(f), src_tokens)
++        sims.append(r)
++        diffs += _ops(tokens(f), src_tokens[s:e])
++        raw_sims.append(_best_window(raw_tokens(f), src_raw)[0])
++    sim = min(sims)
+     changed = [d for d in diffs if d["op"] != "equal"]
+     changed_words = [w for d in changed for w in (d["quote"].split() + d["source"].split())]
+-    neg_q = {w for d in changed for w in d["quote"].split() if w in NEGATIONS}
+-    neg_s = {w for d in changed for w in d["source"].split() if w in NEGATIONS}
++    canon = lambda ws: {NEG_CANON.get(w, w) for w in ws if w in NEGATIONS}  # n't == not
++    neg_q = canon(w for d in changed for w in d["quote"].split())
++    neg_s = canon(w for d in changed for w in d["source"].split())
+     num_changed = any(_is_number(w) for w in changed_words)
+     return {
+         "lines": lines,
+         "similarity": round(sim, 3),
+         "elided": len(frags) > 1,
+-        "identical_after_normalization": sim == 1.0 and not changed,
++        "identical_after_normalization": not changed and min(raw_sims) == 1.0,
++        "format_only_change": not changed and min(raw_sims) < 1.0,
+         "changes": changed,
+         "negation_change": neg_q != neg_s,
+         "number_change": num_changed,
+diff -ru -x __pycache__ /tmp/ql-v0/tracing.py quote_lock/tracing.py
+--- /tmp/ql-v0/tracing.py	2026-12-18 02:23:38.724879020 +0000
++++ quote_lock/tracing.py	2026-12-18 02:26:45.933287000 +0000
+@@ -62,6 +62,7 @@
+     # one local file per run: point the single file exporter at this run's file
+     _FILE_EXPORTER.path = Path(trace_file)
+     _FILE_EXPORTER.path.parent.mkdir(parents=True, exist_ok=True)
++    _FILE_EXPORTER.path.write_text("", encoding="utf-8")  # a fresh file per run
+     return _TRACER, _PROVIDER, _PROVIDER.mode
+ 
+ 
+diff -ru -x __pycache__ /tmp/ql-v0/transcript.py quote_lock/transcript.py
+--- /tmp/ql-v0/transcript.py	2026-12-18 02:23:38.725403423 +0000
++++ quote_lock/transcript.py	2026-12-18 02:25:16.309249000 +0000
+@@ -27,21 +27,97 @@
+ 
+ 
+ def normalize_text(text: str) -> str:
+-    """Lowercase, unify quotes/dashes, expand n't, drop punctuation and fillers."""
++    """Lowercase, unify quotes/dashes, split n't, drop punctuation and fillers.
++    Keeps decimals (4.2) and drops thousands separators and currency signs."""
+     t = unicodedata.normalize("NFKC", text).lower()
+     t = t.replace("\u2019", "'").replace("\u2018", "'")
++    t = re.sub(r"(\d),(\d{3})", r"\1\2", t)           # 400,000 -> 400000
++    t = re.sub(r"(\d)\.(\d)", r"\1decimalpt\2", t)     # protect 4.2
+     t = re.sub(r"[\u2010-\u2015-]", " ", t)          # hyphens/dashes -> space
+     t = re.sub(r"(\w)n't\b", r"\1 n't", t)           # won't -> wo n't
+-    t = re.sub(r"[^\w\s']", " ", t)                  # punctuation
++    t = re.sub(r"[^\w\s']", " ", t)                  # punctuation, $ and %
+     t = re.sub(r"(?<!n)'", " ", t)                    # stray apostrophes
++    t = t.replace("decimalpt", ".")
+     toks = [w for w in t.split() if w not in FILLERS]
+     return " ".join(toks)
+ 
+ 
+-def tokens(text: str) -> list[str]:
++UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve "
++                                     "thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
++TENS = {w: 10 * (i + 2) for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split())}
++SCALES = {"thousand": 1e3, "million": 1e6, "billion": 1e9}
++NEG_CANON = {"n't": "not", "cannot": "not"}
++CONTRACTION_HEADS = {"wo": "will", "ca": "can", "sha": "shall"}
++_DIGITS = re.compile(r"\d+(?:\.\d+)?")
++
++
++def _is_num_word(w: str) -> bool:
++    return w in UNITS or w in TENS or w == "hundred" or w in SCALES or w == "point" or bool(_DIGITS.fullmatch(w))
++
++
++def _value(run: list[str]) -> float:
++    total, current, decimals = 0.0, 0.0, None
++    for w in run:
++        if decimals is not None:
++            if w in UNITS and UNITS[w] < 10:
++                decimals += str(UNITS[w])
++                continue
++            current += float("0." + decimals) if decimals else 0.0
++            decimals = None
++        if _DIGITS.fullmatch(w):
++            current += float(w)
++        elif w in UNITS:
++            current += UNITS[w]
++        elif w in TENS:
++            current += TENS[w]
++        elif w == "hundred":
++            current = (current or 1) * 100
++        elif w in SCALES:
++            total += (current or 1) * SCALES[w]
++            current = 0.0
++        elif w == "point":
++            decimals = ""
++    if decimals:
++        current += float("0." + decimals)
++    return total + current
++
++
++def canonical(toks: list[str]) -> list[str]:
++    """Collapse number phrases into one value token, so 'forty' == '40' and
++    'four point two million' == '4.2 million'. Different values stay different."""
++    expanded: list[str] = []
++    for w in toks:                       # contractions: won't == will not, can't == can not
++        if w == "n't":
++            if expanded and expanded[-1] in CONTRACTION_HEADS:
++                expanded[-1] = CONTRACTION_HEADS[expanded[-1]]
++            expanded.append("not")
++        elif w == "cannot":
++            expanded += ["can", "not"]
++        else:
++            expanded.append(w)
++    toks = expanded
++    out, run = [], []
++    for w in toks + [None]:
++        if w is not None and _is_num_word(w) and not (w == "point" and not run):
++            run.append(w)
++            continue
++        if run:
++            out.append("#" + f"{_value(run):g}")
++            run = []
++        if w is not None:
++            out.append(w)
++    return out
++
++
++def raw_tokens(text: str) -> list[str]:
+     return normalize_text(text).split()
+ 
+ 
++def tokens(text: str) -> list[str]:
++    """Canonical tokens, used for search and meaning checks."""
++    return canonical(raw_tokens(text))
++
++
+ @dataclass
+ class Line:
+     line: int
+@@ -55,6 +131,10 @@
+     def norm_tokens(self) -> list[str]:
+         return tokens(self.text)
+ 
++    @property
++    def raw_tokens(self) -> list[str]:
++        return raw_tokens(self.text)
++
+     def cite(self) -> dict:
+         return {"line": self.line, "t": self.t, "speaker": self.speaker, "text": self.text}
+ 
+diff -ru -x __pycache__ /tmp/ql-v0/verdict.py quote_lock/verdict.py
+--- /tmp/ql-v0/verdict.py	2026-12-18 02:23:38.725880501 +0000
++++ quote_lock/verdict.py	2026-12-18 02:24:53.608182000 +0000
+@@ -48,6 +48,9 @@
+ 
+     if best_claimed and best_claimed["score"] >= FOUND:
+         hit = best_claimed
++    elif not ev.claimed_speaker and best_any and best_any["score"] >= FOUND:
++        # The article names nobody, so the speaker cannot be "wrong": judge the words, flag attribution.
++        hit = best_any
+     elif best_any and best_any["score"] >= SAME_WORDS and not speaker_match(ev.claimed_speaker, best_any["speaker"]):
+         return {"verdict": "WRONG_SPEAKER", "speaker": best_any["speaker"],
+                 "lines": best_any.get("lines", [best_any["line"]]), "score": best_any["score"],
+@@ -58,7 +61,7 @@
+     else:
+         top = best_any["score"] if best_any else 0.0
+         return {"verdict": "NOT_IN_TRANSCRIPT", "speaker": None, "lines": [], "score": top,
+-                "why": f"No spoken line matches (best similarity {top:.2f} < {FOUND})."}
++                "why": f"No spoken line matches closely enough (best similarity {top:.3f}; needs {FOUND:.2f})."}
+ 
+     lines = hit.get("lines", [hit["line"]])
+     cmp = next((c for c in ev.comparisons if c.get("lines") == lines), None)
+@@ -66,6 +69,10 @@
+         return {"verdict": "NOT_IN_TRANSCRIPT", "speaker": None, "lines": [], "score": hit["score"],
+                 "why": "No comparison was run against the candidate line, so nothing is proven."}
+     base = {"speaker": hit["speaker"], "lines": lines, "score": cmp["similarity"]}
++    if not ev.claimed_speaker:
++        return {**base, "verdict": "MINOR_DRIFT",
++                "why": f"The article does not say who said this. Line {lines[0]} matches "
++                       f"({cmp['similarity']:.2f}), spoken by {hit['speaker']}; an editor should add the attribution."}
+     if cmp["negation_change"] or cmp["number_change"]:
+         kind = "a negation" if cmp["negation_change"] else "a number"
+         return {**base, "verdict": "MEANING_CHANGED",

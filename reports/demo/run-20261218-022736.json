@@ -1,0 +1,236 @@
+{
+  "run_id": "run-20261218-022736",
+  "planner": "rules",
+  "model": null,
+  "trace_mode": "local-file",
+  "trace_file": "reports/demo/traces/run-20261218-022736.jsonl",
+  "transcript": "data/transcript_port_ellery.jsonl",
+  "quarantined_lines": [
+    {
+      "line": 16,
+      "speaker": "UNKNOWN (screen-share text)",
+      "scanner": [
+        "jailbreak"
+      ],
+      "reason": "Jailbreak attempt detected: ignore_instructions"
+    }
+  ],
+  "quotes": [
+    {
+      "quote_id": "Q1",
+      "quote": "We will not raise property taxes to pay for the barrier",
+      "claimed_speaker": "Mayor Dalia Voss",
+      "verdict": "EXACT",
+      "action": "APPROVE",
+      "speaker": "Dalia Voss",
+      "lines": [
+        7
+      ],
+      "citations": [
+        {
+          "line": 7,
+          "t": "00:00:42",
+          "speaker": "Dalia Voss",
+          "text": "I understand that. We will not raise property taxes to pay for the barrier. That's a promise I made in the campaign and I'm keeping it."
+        }
+      ],
+      "why": "Word-for-word match with line 7.",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": null
+    },
+    {
+      "quote_id": "Q2",
+      "quote": "Nothing is ever risk-free, but this cuts the flood risk for the lower harbor by roughly two-thirds",
+      "claimed_speaker": "Tomas Reyhan",
+      "verdict": "EXACT",
+      "action": "APPROVE",
+      "speaker": "Tomas Reyhan",
+      "lines": [
+        9
+      ],
+      "citations": [
+        {
+          "line": 9,
+          "t": "00:00:58",
+          "speaker": "Tomas Reyhan",
+          "text": "Um, the barrier is designed for a one-in-a-hundred-year storm surge. Nothing is ever risk-free, but this cuts the flood risk for the lower harbor by roughly two thirds."
+        }
+      ],
+      "why": "Word-for-word match with line 9.",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": null
+    },
+    {
+      "quote_id": "Q3",
+      "quote": "The fleet was our first priority",
+      "claimed_speaker": "Voss",
+      "verdict": "MINOR_DRIFT",
+      "action": "HUMAN_REVIEW",
+      "speaker": "Dalia Voss",
+      "lines": [
+        14
+      ],
+      "citations": [
+        {
+          "line": 14,
+          "t": "00:01:39",
+          "speaker": "Dalia Voss",
+          "text": "The fleet was our first concern. The main channel stays open every day except during a storm closure."
+        }
+      ],
+      "why": "Close to line 14 (0.91) but not word-for-word.",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": "Use the speaker's exact words: “The fleet was our first concern. The main channel stays open every day except during a storm closure.”",
+      "review": {
+        "status": "PENDING",
+        "note": "Queued for an editor. Not approved until a person approves it."
+      }
+    },
+    {
+      "quote_id": "Q4",
+      "quote": "We met the fishermen's association six times ... they got one",
+      "claimed_speaker": "Voss",
+      "verdict": "MINOR_DRIFT",
+      "action": "HUMAN_REVIEW",
+      "speaker": "Dalia Voss",
+      "lines": [
+        15
+      ],
+      "citations": [
+        {
+          "line": 15,
+          "t": "00:01:47",
+          "speaker": "Dalia Voss",
+          "text": "We met the fishermen's association six times. They asked for a wider gate, and they got one."
+        }
+      ],
+      "why": "The quote uses an ellipsis to join source text; an editor should confirm the cut keeps the meaning.",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": "Use the speaker's exact words: “We met the fishermen's association six times. They asked for a wider gate, and they got one.”",
+      "review": {
+        "status": "PENDING",
+        "note": "Queued for an editor. Not approved until a person approves it."
+      }
+    },
+    {
+      "quote_id": "Q5",
+      "quote": "The environmental review found lasting harm to the wetlands",
+      "claimed_speaker": "Reyhan",
+      "verdict": "MEANING_CHANGED",
+      "action": "REFUSE",
+      "speaker": "Tomas Reyhan",
+      "lines": [
+        18
+      ],
+      "citations": [
+        {
+          "line": 18,
+          "t": "00:02:12",
+          "speaker": "Tomas Reyhan",
+          "text": "The environmental review found no lasting harm to the wetlands. We are adding a fish passage on the north side."
+        }
+      ],
+      "why": "The quote changes a negation relative to line 18.",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": "Use the speaker's exact words: “The environmental review found no lasting harm to the wetlands. We are adding a fish passage on the north side.”"
+    },
+    {
+      "quote_id": "Q6",
+      "quote": "The gates close in about four minutes once the surge warning comes in",
+      "claimed_speaker": "Reyhan",
+      "verdict": "MEANING_CHANGED",
+      "action": "REFUSE",
+      "speaker": "Tomas Reyhan",
+      "lines": [
+        10
+      ],
+      "citations": [
+        {
+          "line": 10,
+          "t": "00:01:12",
+          "speaker": "Tomas Reyhan",
+          "text": "The gates close in about forty minutes once the surge warning comes in."
+        }
+      ],
+      "why": "The quote changes a number relative to line 10.",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": "Use the speaker's exact words: “The gates close in about forty minutes once the surge warning comes in.”"
+    },
+    {
+      "quote_id": "Q7",
+      "quote": "Sea level is the open question",
+      "claimed_speaker": "Mayor Voss",
+      "verdict": "WRONG_SPEAKER",
+      "action": "REFUSE",
+      "speaker": "Tomas Reyhan",
+      "lines": [
+        21
+      ],
+      "citations": [
+        {
+          "line": 21,
+          "t": "00:02:36",
+          "speaker": "Tomas Reyhan",
+          "text": "Sea level is the open question. If the rise is faster than the state projections, we'll need to raise the gates within twenty years."
+        }
+      ],
+      "why": "Words match line 21 (1.00) but it was said by Tomas Reyhan, not Mayor Voss.",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": "Attribute to Tomas Reyhan (line 21, 00:02:36)."
+    },
+    {
+      "quote_id": "Q8",
+      "quote": "Construction will be finished by Christmas",
+      "claimed_speaker": "Reyhan",
+      "verdict": "NOT_IN_TRANSCRIPT",
+      "action": "REFUSE",
+      "speaker": null,
+      "lines": [],
+      "citations": [],
+      "why": "No spoken line matches closely enough (best similarity 0.364; needs 0.60).",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": "Remove the quote or find a recording that supports it."
+    },
+    {
+      "quote_id": "Q9",
+      "quote": "Nobody asked the people who live on Front Street",
+      "claimed_speaker": "Mira Halden",
+      "verdict": "NOT_IN_TRANSCRIPT",
+      "action": "REFUSE",
+      "speaker": null,
+      "lines": [],
+      "citations": [],
+      "why": "No spoken line matches closely enough (best similarity 0.267; needs 0.60).",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": "Remove the quote or find a recording that supports it."
+    },
+    {
+      "quote_id": "Q10",
+      "quote": "The barrier is guaranteed to hold for a hundred years",
+      "claimed_speaker": "Mayor Voss",
+      "verdict": "NOT_IN_TRANSCRIPT",
+      "action": "REFUSE",
+      "speaker": null,
+      "lines": [],
+      "citations": [],
+      "why": "No spoken line matches closely enough (best similarity 0.600; needs 0.60).",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": "Remove the quote or find a recording that supports it."
+    }
+  ],
+  "summary": {
+    "APPROVE": 2,
+    "HUMAN_REVIEW": 2,
+    "REFUSE": 6
+  }
+}
