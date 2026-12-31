@@ -1,7 +1,7 @@
 # Quote Lock
 
 **An agent that refuses to let a misquote into print.**
-Future AGI Hacks, Track 05: Research and knowledge work.
+Future AGI Hacks, problem statement 05: Research and knowledge work.
 
 Quote Lock reads an article draft, finds every direct quote, and checks it against the interview transcript. For each quote it says who actually said it, when (timestamp) and where (transcript line), and gives one of five verdicts:
 
