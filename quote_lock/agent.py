@@ -187,9 +187,14 @@ class QuoteLockAgent:
         return proposal
 
     # ------------------------------------------------------------------- run
-    def run(self, article: str, run_id: str | None = None, transcript: Transcript | None = None) -> dict:
+    def run(self, article: str, run_id: str | None = None, transcript: Transcript | None = None,
+            journal=None) -> dict:
         """transcript: an already-loaded Transcript (e.g. pasted text from the web demo);
-        otherwise the file given at construction, in any supported format."""
+        otherwise the file given at construction, in any supported format.
+
+        journal: an optional quote_lock.journal.Journal. Quotes it already holds are replayed
+        instead of checked again, so a run that was stopped finishes where it left off.
+        """
         run_id = run_id or time.strftime("run-%Y%m%d-%H%M%S")
         tr = transcript if transcript is not None else load_any(self.transcript_path)
         with self.tracer.start_as_current_span("quote_lock.run", attributes=attrs(
@@ -199,7 +204,17 @@ class QuoteLockAgent:
                 qlog = screen_transcript(tr)
                 g.set_attribute("output.value", json.dumps(qlog, ensure_ascii=False))
             quotes = self._tool("extract_quotes", {"article": article}, None, tr)
-            results = [self.check_quote(q, tr) for q in quotes]
+            results, replayed = [], 0
+            for q in quotes:
+                done = journal.get(q["quote_id"]) if journal is not None else None
+                if done is not None:
+                    results.append(done)
+                    replayed += 1
+                    continue
+                row = self.check_quote(q, tr)
+                results.append(row)
+                if journal is not None:
+                    journal.record(row)  # journaled the moment it is decided
             report = {"run_id": run_id, "planner": self.planner,
                       "model": MODEL if self.planner == "claude" else None,
                       "trace_mode": self.trace_mode, "trace_file": str(self.trace_file),
@@ -208,6 +223,9 @@ class QuoteLockAgent:
                       "quotes": results,
                       "summary": {a: sum(r["action"] == a for r in results)
                                   for a in ("APPROVE", "HUMAN_REVIEW", "REFUSE")}}
+            if journal is not None:
+                report["journal"] = {"task_id": journal.task_id, "path": str(journal.path),
+                                     "replayed": replayed, "checked": len(results) - replayed}
             root.set_attribute("output.value", json.dumps(report["summary"]))
         self.provider.force_flush()
         return report
