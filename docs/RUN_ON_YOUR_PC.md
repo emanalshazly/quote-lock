@@ -21,7 +21,13 @@ pip install -r requirements.txt
 pytest -q
 ```
 
-`pytest -q` should end with `20 passed`.
+`pytest -q` should end with `26 passed`.
+
+The one command a judge is most likely to run is also the one that survives being stopped:
+`python -m quote_lock check --article ... --transcript ...` journals every decided quote to
+`reports/journal/<task-id>.jsonl`. Stop it with Ctrl+C, run the same line again, and it prints
+`Resuming task quote-lock-xxxxxxxxxxxx: N quote(s) already checked`, replays those and finishes the
+rest with the same verdicts. Add `--fresh` to ignore the journal and check everything again.
 
 ## 1. Future AGI dashboard (traces + hosted evals)
 

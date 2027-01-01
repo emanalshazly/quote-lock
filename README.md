@@ -65,6 +65,13 @@ pip install -r requirements.txt
 # 1) check the demo article (offline rule planner if no Claude key)
 python -m quote_lock check --article data/article_draft.md --transcript data/transcript_port_ellery.jsonl
 
+# 1b) stop it halfway (Ctrl+C, a crash) and run the same command again: it resumes.
+#     Every decided quote is journaled to reports/journal/<task-id>.jsonl, and the same
+#     article and transcript give the same task id, so nothing is remembered between runs.
+#     Already-decided quotes are replayed, the rest are checked, the verdicts are identical.
+#     --fresh ignores the journal and checks everything again.
+python -m quote_lock check --article data/article_draft.md --transcript data/transcript_port_ellery.jsonl
+
 # 2) same, with an editor approving grey cases in the terminal
 python -m quote_lock check --article data/article_draft.md --transcript data/transcript_port_ellery.jsonl --interactive
 
@@ -101,6 +108,10 @@ On Windows, the exact PowerShell commands for the Future AGI dashboard, the NLI 
 To send traces to the Future AGI dashboard: set `FI_API_KEY` and `FI_SECRET_KEY`.
 
 ## Omega: stop it halfway and it still finishes
+
+The plain CLI already resumes on its own (Quick start, step 1b): `check` journals each decided
+quote and the next run finishes the rest. Omega is the durable-task version of the same idea, so
+a stopped run finishes even when the stopping is the point.
 
 `omega/run.mjs` runs Quote Lock as an [Omega](https://github.com/future-agi/omega) durable task (`runOmegaDurableTaskEpoch` from `@future-agi/omega-core`). Each quote is one journaled `activity` step, checked by the same Python agent through `quote_lock/omega_bridge.py`, with the same tools, evidence gate, Future AGI guardrail and traceAI spans. Omega's `FileOmegaDurableTaskJournalStore` (`.omega/quote-lock/journal.jsonl`) records every step before and after it runs.
 
@@ -166,7 +177,8 @@ Safety rules for real files: each subtitle cue is scanned by the Future AGI guar
 
 ```
 quote_lock/      agent.py (loop, planners), tools.py, verdict.py (evidence gate), transcript.py, importers.py,
-                 tracing.py, report.py, web.py + web_page.html (local demo), omega_bridge.py
+                 tracing.py, report.py, web.py + web_page.html (local demo), omega_bridge.py,
+                 journal.py (the run journal that lets `check` resume)
 omega/           run.mjs (Omega durable task, one step per quote), test.mjs, package.json
 data/            synthetic transcript (JSONL), article draft, samples/ (same interview as SRT, VTT, TXT)
 evals/           cases.json (10), stress_cases.json (8), holdout_cases.json (5), run_evals.py
