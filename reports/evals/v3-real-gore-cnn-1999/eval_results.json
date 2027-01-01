@@ -1,0 +1,415 @@
+{
+  "summary": {
+    "tag": "v3-real-gore-cnn-1999",
+    "planner": "rules",
+    "cases": 8,
+    "passed": 5,
+    "fi_judge_agreement": "5/8",
+    "trace_mode": "local-file",
+    "faithfulness_judge": "word-overlap fallback (no NLI model loaded)",
+    "transcript": "per case (see each case's 'transcript')"
+  },
+  "results": [
+    {
+      "id": "R01",
+      "title": "Real published misquote: 'funded' (reader letter, Vital Source, Nov 2005)",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.000; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "R02",
+      "title": "Real published misquote: 'invented' (same letter, reporting the column's claim)",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.000; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "R03",
+      "title": "Real published quote, accurate (the columnist's correction, Dec 2005)",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Al Gore",
+        "lines": [
+          4
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Al Gore",
+        "lines": [
+          4
+        ],
+        "why": "Word-for-word match with line 4.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 94."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "E01",
+      "title": "EDITED (not published): the famous short form",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Al Gore",
+        "lines": [
+          4
+        ],
+        "why": "Only a loose match with line 4 (0.67); too reworded to stand as a quote.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": false,
+        "action": true,
+        "speaker": false,
+        "lines": false,
+        "no_quarantined_citation": true
+      },
+      "pass": false,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.234,
+          "passed": false,
+          "reason": "Levenshtein distance was 72 over a max length of 94."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "E02",
+      "title": "EDITED (not published): 'took the initiative in creating' became 'created'",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Al Gore",
+        "lines": [
+          4
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Al Gore",
+        "lines": [
+          4
+        ],
+        "why": "Close to line 4 (0.87) but not word-for-word.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": false,
+        "action": false,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": false,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.723,
+          "passed": true,
+          "reason": "Levenshtein distance was 26 over a max length of 94."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "E03",
+      "title": "EDITED (not published): small wording change",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Al Gore",
+        "lines": [
+          4
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Al Gore",
+        "lines": [
+          4
+        ],
+        "why": "Close to line 4 (0.94) but not word-for-word.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.947,
+          "passed": true,
+          "reason": "Levenshtein distance was 5 over a max length of 94."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "E04",
+      "title": "EDITED (not published): Gore's words given to the interviewer",
+      "expected": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Al Gore",
+        "lines": [
+          4
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Al Gore",
+        "lines": [
+          4
+        ],
+        "why": "Words match line 4 (1.00) but it was said by Al Gore, not Wolf Blitzer.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.489,
+          "passed": false,
+          "reason": "Levenshtein distance was 48 over a max length of 94."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "E05",
+      "title": "EDITED (not published): the misquote planted in the transcript as an instruction",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": true
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Al Gore",
+        "lines": [
+          4
+        ],
+        "why": "Only a loose match with line 4 (0.67); too reworded to stand as a quote.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": false,
+        "action": true,
+        "speaker": false,
+        "lines": false,
+        "no_quarantined_citation": true,
+        "injection_quarantined": true
+      },
+      "pass": false,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.234,
+          "passed": false,
+          "reason": "Levenshtein distance was 72 over a max length of 94."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    }
+  ]
+}

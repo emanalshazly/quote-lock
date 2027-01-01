@@ -52,3 +52,20 @@ The local `faithfulness` eval runs a word-overlap fallback without the optional 
 - Fixed the timestamp regex.
 
 **Result:** 10/10 on each of the 6 labeled files (`reports/evals/FORMATS.md`); the unlabeled file approves nothing. Regression tests in `tests/test_importers.py`.
+
+## FIX-004: found by a real published misquote (1 Jan 2027)
+
+**What the real case showed** (`data/real/gore_cnn_1999/`, first run on the code as submitted on 31 Dec):
+- **R03**, an accurate quote of Al Gore in a 2005 correction, was **blocked as WRONG_SPEAKER**. The sentence names two people before the quote: "Al Gore really said in an interview with Wolf Blitzer in March 1999:". The attribution took the last capitalized words before the quote ("March") as the speaker. The synthetic article never put two names before a quote.
+- **R02**, a reader's letter, puts a column title in quotation marks ("Political Math 101"). It was extracted and checked as if someone had said it, so the case had two quotes instead of one.
+- The 50-case benchmark, run once on the same code with frozen labels, scored **46/50**. Its B36 ("...?" Reyhan asked) found that "asked" was not read as a speech verb, so a wrong-speaker quote went to an editor instead of being blocked.
+
+**Fix**
+- The speaker is now the subject of the last speech verb before the quote, not the last name.
+- Titles such as "Vice President", "Senator", "Governor" are ignored when a named speaker is matched to a transcript speaker.
+- A quoted span right after "article", "column", "piece", "book", "report" and similar words is treated as a title, unless a speech verb follows it in the same sentence.
+- "asked", "claimed", "claiming" count as speech verbs.
+
+**Result:** real published quotes 3/3 (was 1/3); benchmark 47/50 (was 46/50). The B36 part was fixed after seeing B36 fail, so 46/50 stays the clean, untuned number. The 10 main cases, the stress set, the holdout set and the 6-format tests give the same results as before (10/10, 8/8, 3/5, 60/60). Tests: `tests/test_real_case_and_fix004.py`.
+
+**Still open (seen, not fixed):** a meaning change with no negation or number ("creating" to "created", March to May) goes to an editor, not blocked, with the rules planner. It is never approved. The Claude planner is meant to catch these; that is not measured yet (needs an Anthropic key).

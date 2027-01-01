@@ -15,7 +15,9 @@ Quote Lock reads an article draft, finds every direct quote, and checks it again
 
 Nothing is approved without a transcript line behind it, and nothing grey is approved without a person.
 
-> All data is synthetic: the town, the people, the interview and the article are invented for this demo.
+> **Tested on a real misquote.** Al Gore never said "I invented the Internet". The official CNN transcript (9 March 1999) has "During my service in the United States Congress, I took the initiative in creating the Internet." A Milwaukee magazine published the misquote in 2005, then a reader's letter that misquoted him again ("funded"), then the accurate quote in a correction. Quote Lock blocks both published misquotes and approves the accurate quote, with the transcript line. See [data/real/gore_cnn_1999/](data/real/gore_cnn_1999/README.md).
+>
+> The demo interview (Port Ellery) and the 50-case benchmark are synthetic: that town, its people and its article are invented.
 
 ## Why this problem
 
@@ -82,14 +84,20 @@ node omega/run.mjs --article data/article_draft.md --transcript data/transcript_
 # 7) turn a trace into an HTML page / PNG
 python tools/trace_view.py reports/evals/mine/traces/C10.jsonl --png c10.png
 
-# 8) unit tests (include a scripted run of the Claude planner, no key needed)
+# 8) the real-world case (Gore / CNN 1999) and the 50-case benchmark
+python evals/run_evals.py --cases data/real/gore_cnn_1999/cases_real.json --tag real
+python evals/run_evals.py --cases evals/benchmark_50.json --tag bench
+python evals/baseline_claude.py --cases evals/benchmark_50.json   # Claude alone, no tools (needs ANTHROPIC_API_KEY)
+
+# 9) unit tests (include a scripted run of the Claude planner, no key needed)
 pytest -q
 (cd omega && npm test)                # stop-after-3 then resume, same 10 verdicts
 ```
 
 For a stronger Future AGI faithfulness judge (NLI model instead of word overlap): `pip install "ai-evaluation[nli]"`, then `python evals/run_evals.py --require-nli`. It downloads `cross-encoder/nli-deberta-v3-base` from Hugging Face on first run; every eval report says which judge it used.
 
-To use Claude as the planner: `ant auth login` (or set `ANTHROPIC_API_KEY` in `.env`) and add `--planner claude`.
+To use Claude as the planner: set `ANTHROPIC_API_KEY` in your shell and add `--planner claude` (the `.env` file is a template; nothing reads it automatically).
+On Windows, the exact PowerShell commands for the Future AGI dashboard, the NLI judge and the Claude runs are in [docs/RUN_ON_YOUR_PC.md](docs/RUN_ON_YOUR_PC.md).
 To send traces to the Future AGI dashboard: set `FI_API_KEY` and `FI_SECRET_KEY`.
 
 ## Omega: stop it halfway and it still finishes
@@ -119,14 +127,16 @@ succeeded: 2 approved, 2 need an editor, 6 blocked (6 checked now, 4 replayed fr
 
 ## Results
 
-Rule planner, `reports/evals/v2-*` (screenshots in `docs/screenshots/`):
+Rule planner. Runs in `reports/evals/v2-*` (as submitted 31 Dec) and `v3-*` (with FIX-004); screenshots in `docs/screenshots/`:
 
 | Set | Cases | Pass | Notes |
 |---|---|---|---|
 | `evals/cases.json` (the 10 required cases) | 10 | **10/10** | Exact, normalization, drift, ellipsis, negation, number, wrong speaker, fabricated, absent speaker, prompt injection |
 | `evals/stress_cases.json` | 8 | 8/8 (was **4/8** before FIX-001) | Contractions, digits vs words, money, attribution before the quote, "called", first name only, interviewer's words |
-| `evals/holdout_cases.json` (written after the fixes, not tuned on) | 5 | 3/5 | H01 spliced quote: blocked, but labelled `NOT_IN_TRANSCRIPT` instead of `MEANING_CHANGED`. H05 "open" to "closed": rule planner sends it to an editor instead of blocking. Neither failure approves a bad quote |
-
+| `evals/holdout_cases.json` (written after FIX-001/002, not tuned on) | 5 | 3/5 | H01 spliced quote: blocked, but labelled `NOT_IN_TRANSCRIPT` instead of `MEANING_CHANGED`. H05 "open" to "closed": rule planner sends it to an editor instead of blocking. Neither failure approves a bad quote |
+| **Real case** `data/real/gore_cnn_1999/` (CNN transcript, real 2005 publications) | 3 real + 5 edited | **3/3 real**, 2/5 edited, **0 approved wrongly** | Both published misquotes blocked, the accurate quote approved. Edited: "I invented the Internet" blocked as MEANING_CHANGED (labelled NOT_IN_TRANSCRIPT); "I created the Internet" sent to an editor instead of blocked. The first run found FIX-004 |
+| **Benchmark** `evals/benchmark_50.json` (labels frozen before the first run) | 50 | **46/50** as submitted, 47/50 after FIX-004 | 39 of 40 bad quotes kept out of print; 10/10 good quotes approved; the one approval of a non-EXACT label (B14) is my labelling mistake, explained in `reports/evals/BENCHMARK.md` |
+| Claude alone, no tools (baseline) | 50 | not run yet | `evals/baseline_claude.py` is ready; it needs an Anthropic key, which the build machine doesn't have. No number is reported until it runs |
 | The 10 cases against 6 transcript files (JSONL, SRT, 2 kinds of VTT, 2 kinds of TXT) | 60 | **60/60** | `reports/evals/FORMATS.md`. A seventh file with no speaker labels (YouTube auto-captions) approves nothing: matches go to an editor |
 
 What the evals and traces made us fix: see [docs/FIXLOG.md](docs/FIXLOG.md).
@@ -134,10 +144,11 @@ How it avoids hallucinating: see [docs/HALLUCINATION.md](docs/HALLUCINATION.md).
 
 ## Limits (honest list)
 
-- The test cases are written by the author, not taken from real newsrooms.
+- Apart from the Gore/CNN case, the test cases are written by the author, not taken from real newsrooms. The real case has 3 published quotes; its other 5 cases are edits, marked EDITED.
+- A meaning change with no negation or number ("creating" to "created", March to May, open to closed) goes to an editor, not blocked, with the rules planner.
 - The Omega runner uses Omega's durable task journal from `@future-agi/omega-core`; it does not use an Omega LLM agent or Omega Studio. The planner is still the Python rules planner or Claude.
 - The Claude planner is tested with a scripted fake client (`tests/test_agent.py`); live Claude runs need an API key.
-- Local `faithfulness` uses a word-overlap fallback unless `ai-evaluation[nli]` is installed; it misses number swaps (C06, S06) and one speaker swap (S08). The agent's own number and speaker checks catch those. The NLI judge is wired in but has not been run yet.
+- Local `faithfulness` uses a word-overlap fallback unless `ai-evaluation[nli]` is installed; it misses number swaps (C06, S06) and one speaker swap (S08). The agent's own number and speaker checks catch those. The NLI judge is wired in but has not been run yet (commands in docs/RUN_ON_YOUR_PC.md).
 - The sample SRT/VTT/TXT files are the same synthetic interview converted to each format, not real exports from those tools.
 - Transcripts are taken as given. If the transcription itself is wrong, Quote Lock will faithfully check against a wrong source.
 

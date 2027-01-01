@@ -1,0 +1,69 @@
+{
+  "run_id": "run-20270101-161158",
+  "planner": "rules",
+  "model": null,
+  "trace_mode": "local-file",
+  "trace_file": "reports/real/traces/run-20270101-161158.jsonl",
+  "transcript": "data/real/gore_cnn_1999/transcript_excerpt.jsonl",
+  "transcript_format": "jsonl",
+  "speaker_labels": true,
+  "quarantined_lines": [],
+  "quotes": [
+    {
+      "quote_id": "Q1",
+      "quote": "invented",
+      "claimed_speaker": "Al Gore",
+      "verdict": "NOT_IN_TRANSCRIPT",
+      "action": "REFUSE",
+      "speaker": null,
+      "lines": [],
+      "citations": [],
+      "why": "No spoken line matches closely enough (best similarity 0.000; needs 0.60).",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": "Remove the quote or find a recording that supports it."
+    },
+    {
+      "quote_id": "Q2",
+      "quote": "funded",
+      "claimed_speaker": "Gore",
+      "verdict": "NOT_IN_TRANSCRIPT",
+      "action": "REFUSE",
+      "speaker": null,
+      "lines": [],
+      "citations": [],
+      "why": "No spoken line matches closely enough (best similarity 0.000; needs 0.60).",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": "Remove the quote or find a recording that supports it."
+    },
+    {
+      "quote_id": "Q3",
+      "quote": "During my service in the United States Congress, I took the initiative in creating the Internet.",
+      "claimed_speaker": "Vice President Al Gore",
+      "verdict": "EXACT",
+      "action": "APPROVE",
+      "speaker": "Al Gore",
+      "lines": [
+        4
+      ],
+      "citations": [
+        {
+          "line": 4,
+          "t": "n/a",
+          "speaker": "Al Gore",
+          "text": "During my service in the United States Congress, I took the initiative in creating the Internet."
+        }
+      ],
+      "why": "Word-for-word match with line 4.",
+      "gate_note": "",
+      "decided_by": "evidence",
+      "suggested_fix": null
+    }
+  ],
+  "summary": {
+    "APPROVE": 1,
+    "HUMAN_REVIEW": 0,
+    "REFUSE": 2
+  }
+}

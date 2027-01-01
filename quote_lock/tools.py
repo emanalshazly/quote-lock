@@ -15,7 +15,11 @@ from .transcript import (NEG_CANON, NEGATIONS, NUMBER_WORDS, Transcript, normali
 
 QUOTE_RE = re.compile(r"[\u201c\"]([^\u201c\u201d\"]{3,}?)[\u201d\"]")
 SPEECH_VERBS = (r"\b(?:said|says|told|tells|added|adds|promised|admitted|explained|warned|insisted|noted|argued|"
-                r"stated|called|calls|described|describes|recalled|wrote|according to)\b")
+                r"stated|called|calls|described|describes|recalled|wrote|asked|asks|claimed|claims|claiming|"
+                r"according to)\b")
+# FIX-004: a quoted span right after one of these words is a title, not somebody's words
+TITLE_CUE_RE = re.compile(r"\b(?:article|column|piece|essay|book|film|movie|show|episode|song|album|headline|"
+                          r"report|paper|titled|entitled|headlined)\s*$", re.I)
 LOWER_TITLES = {"chief", "engineer", "resident", "mayor", "councillor", "spokesperson", "the", "of"}
 ELLIPSIS_RE = re.compile(r"\s*(?:\.\.\.|\u2026)\s*")
 
@@ -31,6 +35,12 @@ def extract_quotes(article: str) -> list[dict]:
     for p_idx, para in enumerate([p for p in article.split("\n\n") if p.strip()]):
         for m in QUOTE_RE.finditer(para):
             quote = m.group(1).strip().rstrip(",")
+            lead = para[max(0, m.start() - 40): m.start()]
+            # FIX-004 (real case R02): 'the article "Political Math 101"' is a title. Skip it, unless a speech
+            # verb follows the span ('the report "is final," Voss said' still counts).
+            tail = re.split(r"(?<=[.!?])\s", para[m.end(): m.end() + 60])[0]
+            if TITLE_CUE_RE.search(lead) and not re.search(SPEECH_VERBS, tail):
+                continue
             after = para[m.end(): m.end() + 120]
             after = re.split(r"(?<=[.!?])\s", after)[0]
             before = para[max(0, m.start() - 120): m.start()]
@@ -41,7 +51,11 @@ def extract_quotes(article: str) -> list[dict]:
             if re.search(SPEECH_VERBS, after) and names_after:
                 speaker = max(names_after, key=lambda s: len(s.split()))
             elif re.search(SPEECH_VERBS, before) and _names(before):
-                speaker = _names(before)[-1]
+                # FIX-004 (real case R03): the speaker is the subject of the LAST speech verb, not the last
+                # name before the quote ('Gore really said in an interview with Wolf Blitzer in March 1999:')
+                verbs = list(re.finditer(SPEECH_VERBS, before))
+                subject = _names(before[: verbs[-1].start()])
+                speaker = subject[-1] if subject else _names(before)[-1]
             out.append({
                 "quote_id": f"Q{len(out) + 1}",
                 "quote": quote,

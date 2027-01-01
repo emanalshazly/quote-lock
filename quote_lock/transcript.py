@@ -188,7 +188,8 @@ def speaker_matches(claimed: str | None, actual: str) -> bool:
     """'Mayor Voss', 'Voss', 'Dalia Voss' all match 'Dalia Voss'."""
     if not claimed:
         return False
-    titles = {"mayor", "engineer", "chief", "dr", "mr", "mrs", "ms", "resident", "the"}
+    titles = {"mayor", "engineer", "chief", "dr", "mr", "mrs", "ms", "resident", "the", "vice", "president",
+              "senator", "governor", "minister", "then", "former"}
     c = {w for w in tokens(claimed) if w not in titles}
     a = set(tokens(actual))
     return bool(c) and c <= a

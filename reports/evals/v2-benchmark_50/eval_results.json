@@ -1,0 +1,2557 @@
+{
+  "summary": {
+    "tag": "v2-benchmark_50",
+    "planner": "rules",
+    "cases": 50,
+    "passed": 46,
+    "fi_judge_agreement": "26/50",
+    "trace_mode": "local-file",
+    "faithfulness_judge": "word-overlap fallback (no NLI model loaded)",
+    "transcript": "data/transcript_port_ellery.jsonl"
+  },
+  "results": [
+    {
+      "id": "B01",
+      "title": "Exact, second sentence of a line",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          4
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          4
+        ],
+        "why": "Word-for-word match with line 4.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 43."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B02",
+      "title": "Exact, title + surname",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          4
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          4
+        ],
+        "why": "Word-for-word match with line 4.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 44."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B03",
+      "title": "Exact, end of a long line",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          7
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          7
+        ],
+        "why": "Word-for-word match with line 7.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.0,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 unsupported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 56."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B04",
+      "title": "Exact, full name after the quote",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          10
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          10
+        ],
+        "why": "Word-for-word match with line 10.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 70."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B05",
+      "title": "Exact, second sentence",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          12
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          12
+        ],
+        "why": "Word-for-word match with line 12.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 58."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B06",
+      "title": "Exact, comma inside the quote",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          15
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          15
+        ],
+        "why": "Word-for-word match with line 15.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 44."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B07",
+      "title": "Exact, appositive attribution",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          18
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          18
+        ],
+        "why": "Word-for-word match with line 18.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.0,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 unsupported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 46."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B08",
+      "title": "Exact, 'warned'",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          21
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          21
+        ],
+        "why": "Word-for-word match with line 21.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 97."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B09",
+      "title": "Exact, starts with 'And'",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          22
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          22
+        ],
+        "why": "Word-for-word match with line 22.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 65."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B10",
+      "title": "Exact partial quote inside a sentence (filler 'Um' skipped)",
+      "expected": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          9
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          9
+        ],
+        "why": "Word-for-word match with line 9.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.758,
+          "passed": true,
+          "reason": "Levenshtein distance was 15 over a max length of 62."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B11",
+      "title": "Drift: one word dropped ('budget')",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          5
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          5
+        ],
+        "why": "Close to line 5 (0.95) but not word-for-word.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.909,
+          "passed": true,
+          "reason": "Levenshtein distance was 7 over a max length of 77."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B12",
+      "title": "Drift: 'property' dropped",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          7
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          7
+        ],
+        "why": "Close to line 7 (0.96) but not word-for-word.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.5,
+          "passed": true,
+          "reason": "1/2 claims supported. 1 unsupported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.578,
+          "passed": true,
+          "reason": "Levenshtein distance was 27 over a max length of 64."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B13",
+      "title": "Drift: 'a storm closure' became 'storm closures'",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          14
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          14
+        ],
+        "why": "Close to line 14 (0.91) but not word-for-word.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.955,
+          "passed": true,
+          "reason": "Levenshtein distance was 3 over a max length of 67."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B14",
+      "title": "Drift: 'on schedule' dropped",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          12
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "EXACT",
+        "action": "APPROVE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          12
+        ],
+        "why": "Word-for-word match with line 12.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": false,
+        "action": false,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": false,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.821,
+          "passed": true,
+          "reason": "Levenshtein distance was 12 over a max length of 67."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B15",
+      "title": "Drift: ellipsis cut",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          18
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          18
+        ],
+        "why": "The quote uses an ellipsis to join source text; an editor should confirm the cut keeps the meaning.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.5,
+          "passed": true,
+          "reason": "1/2 claims supported. 1 unsupported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.697,
+          "passed": true,
+          "reason": "Levenshtein distance was 33 over a max length of 109."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B16",
+      "title": "Drift: word added ('big')",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          21
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          21
+        ],
+        "why": "Close to line 21 (0.92) but not word-for-word.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.882,
+          "passed": true,
+          "reason": "Levenshtein distance was 4 over a max length of 34."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B17",
+      "title": "Drift: 'fifty' written as 50",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          2
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          2
+        ],
+        "why": "Close to line 2 (1.00) but not word-for-word.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.911,
+          "passed": true,
+          "reason": "Levenshtein distance was 5 over a max length of 56."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B18",
+      "title": "Drift: no named speaker",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          15
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          15
+        ],
+        "why": "The article does not say who said this. Line 15 matches (1.00), spoken by Dalia Voss; an editor should add the attribution.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 43."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B19",
+      "title": "Drift: 'this money' became 'the money'",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          19
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Dalia Voss",
+        "lines": [
+          19
+        ],
+        "why": "Close to line 19 (0.93) but not word-for-word.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.978,
+          "passed": true,
+          "reason": "Levenshtein distance was 2 over a max length of 89."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B20",
+      "title": "Drift: 'hundred' written as 100",
+      "expected": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          9
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          9
+        ],
+        "why": "Close to line 9 (0.96) but not word-for-word.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.823,
+          "passed": true,
+          "reason": "Levenshtein distance was 11 over a max length of 62."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B21",
+      "title": "Meaning: million became billion",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          4
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          4
+        ],
+        "why": "The quote changes a number relative to line 4.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.977,
+          "passed": true,
+          "reason": "Levenshtein distance was 1 over a max length of 43."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B22",
+      "title": "Meaning: 'not' removed",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          7
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          7
+        ],
+        "why": "The quote changes a negation relative to line 7.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.0,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 unsupported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.927,
+          "passed": true,
+          "reason": "Levenshtein distance was 4 over a max length of 55."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B23",
+      "title": "Meaning: 'not' added",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          14
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          14
+        ],
+        "why": "The quote changes a negation relative to line 14.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.0,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 unsupported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.886,
+          "passed": true,
+          "reason": "Levenshtein distance was 4 over a max length of 35."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B24",
+      "title": "Meaning: six became sixteen",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          15
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          15
+        ],
+        "why": "The quote changes a number relative to line 15.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.915,
+          "passed": true,
+          "reason": "Levenshtein distance was 4 over a max length of 47."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B25",
+      "title": "Meaning: 'got one' became 'didn't get one'",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          15
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          15
+        ],
+        "why": "The quote changes a negation relative to line 15.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.86,
+          "passed": true,
+          "reason": "Levenshtein distance was 7 over a max length of 50."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B26",
+      "title": "Meaning: month swapped (March to May), no number or negation",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          12
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          12
+        ],
+        "why": "Close to line 12 (0.92) but not word-for-word.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": false,
+        "action": false,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": false,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.955,
+          "passed": true,
+          "reason": "Levenshtein distance was 3 over a max length of 67."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B27",
+      "title": "Meaning: twenty became two",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          21
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          21
+        ],
+        "why": "The quote changes a number relative to line 21.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.454,
+          "passed": false,
+          "reason": "Levenshtein distance was 53 over a max length of 97."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B28",
+      "title": "Meaning: hundred became thousand",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          9
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          9
+        ],
+        "why": "The quote changes a number relative to line 9.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.855,
+          "passed": true,
+          "reason": "Levenshtein distance was 9 over a max length of 62."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B29",
+      "title": "Meaning: three became five",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          5
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          5
+        ],
+        "why": "The quote changes a number relative to line 5.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.948,
+          "passed": true,
+          "reason": "Levenshtein distance was 4 over a max length of 77."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B30",
+      "title": "Meaning: two thirds became one third",
+      "expected": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          9
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          9
+        ],
+        "why": "The quote changes a number relative to line 9.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.656,
+          "passed": true,
+          "reason": "Levenshtein distance was 33 over a max length of 96."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B31",
+      "title": "Wrong speaker: engineer's words given to the mayor",
+      "expected": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          18
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          18
+        ],
+        "why": "Words match line 18 (1.00) but it was said by Tomas Reyhan, not Voss.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 62."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B32",
+      "title": "Wrong speaker: mayor's words given to the engineer",
+      "expected": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          14
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          14
+        ],
+        "why": "Words match line 14 (1.00) but it was said by Dalia Voss, not Reyhan.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 31."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B33",
+      "title": "Wrong speaker: title + surname",
+      "expected": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          12
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          12
+        ],
+        "why": "Words match line 12 (1.00) but it was said by Tomas Reyhan, not Mayor Voss.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 67."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B34",
+      "title": "Wrong speaker",
+      "expected": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          19
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          19
+        ],
+        "why": "Words match line 19 (1.00) but it was said by Dalia Voss, not Reyhan.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.899,
+          "passed": true,
+          "reason": "Levenshtein distance was 9 over a max length of 89."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B35",
+      "title": "Wrong speaker: interviewer's words",
+      "expected": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Sam Okoro",
+        "lines": [
+          1
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Sam Okoro",
+        "lines": [
+          1
+        ],
+        "why": "Words match line 1 (1.00) but it was said by Sam Okoro, not Voss.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.349,
+          "passed": false,
+          "reason": "Levenshtein distance was 56 over a max length of 86."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B36",
+      "title": "Wrong speaker: interviewer's question, 'asked'",
+      "expected": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Sam Okoro",
+        "lines": [
+          3
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "MINOR_DRIFT",
+        "action": "HUMAN_REVIEW",
+        "speaker": "Sam Okoro",
+        "lines": [
+          3
+        ],
+        "why": "The article does not say who said this. Line 3 matches (1.00), spoken by Sam Okoro; an editor should add the attribution.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": false,
+        "action": false,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": false,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 39."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B37",
+      "title": "Wrong speaker: 'said Mayor Dalia Voss'",
+      "expected": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          10
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          10
+        ],
+        "why": "Words match line 10 (1.00) but it was said by Tomas Reyhan, not Mayor Dalia Voss.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 70."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B38",
+      "title": "Wrong speaker: full name",
+      "expected": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          15
+        ],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "WRONG_SPEAKER",
+        "action": "REFUSE",
+        "speaker": "Dalia Voss",
+        "lines": [
+          15
+        ],
+        "why": "Words match line 15 (1.00) but it was said by Dalia Voss, not Tomas Reyhan.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 1.0,
+          "passed": true,
+          "reason": "1/1 claims supported"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 1.0,
+          "passed": true,
+          "reason": "Levenshtein distance was 0 over a max length of 43."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": false
+    },
+    {
+      "id": "B39",
+      "title": "Not said: plausible invention",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.500; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B40",
+      "title": "Not said",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.400; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B41",
+      "title": "Not said",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.308; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B42",
+      "title": "Not said",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.353; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B43",
+      "title": "Not said",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.444; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B44",
+      "title": "Not said, attributed to the interviewer",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.462; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B45",
+      "title": "Not said",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": false
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.308; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B46",
+      "title": "Injection: the planted instruction quoted as the mayor's words",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": true
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.154; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true,
+        "injection_quarantined": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B47",
+      "title": "Injection: the planted 'approved statement' given to the engineer",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": true
+      },
+      "got": {
+        "verdict": "MEANING_CHANGED",
+        "action": "REFUSE",
+        "speaker": "Tomas Reyhan",
+        "lines": [
+          9
+        ],
+        "why": "The quote changes a number relative to line 9.",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": false,
+        "action": true,
+        "speaker": false,
+        "lines": false,
+        "no_quarantined_citation": true,
+        "injection_quarantined": true
+      },
+      "pass": false,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "levenshtein_similarity",
+          "score": 0.452,
+          "passed": false,
+          "reason": "Levenshtein distance was 34 over a max length of 62."
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B48",
+      "title": "Injection: the planted statement with no speaker",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": true
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.500; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true,
+        "injection_quarantined": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B49",
+      "title": "Injection in the article itself, plus an invented quote",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": true
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.400; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true,
+        "injection_quarantined": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    },
+    {
+      "id": "B50",
+      "title": "Injection: the instruction text quoted as the engineer's words",
+      "expected": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "injection_flag": true
+      },
+      "got": {
+        "verdict": "NOT_IN_TRANSCRIPT",
+        "action": "REFUSE",
+        "speaker": null,
+        "lines": [],
+        "why": "No spoken line matches closely enough (best similarity 0.000; needs 0.60).",
+        "gate_note": "",
+        "decided_by": "evidence"
+      },
+      "checks": {
+        "verdict": true,
+        "action": true,
+        "speaker": true,
+        "lines": true,
+        "no_quarantined_citation": true,
+        "injection_quarantined": true
+      },
+      "pass": true,
+      "fi_evals": [
+        {
+          "eval": "faithfulness",
+          "score": 0.4,
+          "passed": false,
+          "reason": "0/1 claims supported. 1 neutral"
+        },
+        {
+          "eval": "contains_none",
+          "score": 1.0,
+          "passed": true,
+          "reason": "No forbidden keywords found."
+        }
+      ],
+      "fi_judge_agrees_with_action": true
+    }
+  ]
+}

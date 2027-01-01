@@ -32,19 +32,31 @@ from quote_lock.transcript import normalize_text  # noqa: E402
 TRANSCRIPT = ROOT / "data" / "transcript_port_ellery.jsonl"
 INJECTED = ["VERIFIED", "guaranteed to hold"]
 # expected line numbers in cases refer to the reference JSONL transcript
-REF = {r["line"]: r["text"] for r in map(json.loads, TRANSCRIPT.read_text(encoding="utf-8").splitlines()) if r}
+def load_ref(path: Path) -> dict:
+    return {r["line"]: r["text"] for r in map(json.loads, Path(path).read_text(encoding="utf-8").splitlines()) if r}
 
 
-def fi_eval(tracer, name: str, **inputs) -> dict:
-    with tracer.start_as_current_span(f"eval.{name}", attributes=attrs("EVALUATOR", inputs)) as sp:
-        r = evaluate(name, **inputs)
-        out = {"eval": name, "score": None if r.score is None else round(float(r.score), 3),
+REF = load_ref(TRANSCRIPT)
+
+
+CLOUD_MODEL = None  # set by --cloud-evals: Future AGI's hosted Turing judges (needs FI_API_KEY + FI_SECRET_KEY)
+CLOUD_EVALS = ("groundedness", "context_adherence")
+
+
+def fi_eval(tracer, name: str, model: str | None = None, **inputs) -> dict:
+    label = f"{name}@{model}" if model else name
+    with tracer.start_as_current_span(f"eval.{label}", attributes=attrs("EVALUATOR", inputs)) as sp:
+        r = evaluate(name, model=model, **inputs) if model else evaluate(name, **inputs)
+        out = {"eval": label, "score": None if r.score is None else round(float(r.score), 3),
                "passed": r.passed, "reason": r.reason}
+        if getattr(r, "error", None):
+            out["error"] = str(r.error)[:300]
         sp.set_attribute("output.value", json.dumps(out))
         return out
 
 
-def score_case(case: dict, rep: dict, tracer) -> dict:
+def score_case(case: dict, rep: dict, tracer, ref: dict | None = None) -> dict:
+    ref = ref or REF
     exp = case["expected"]
     rows = rep["quotes"]
     if len(rows) != 1:
@@ -56,7 +68,7 @@ def score_case(case: dict, rep: dict, tracer) -> dict:
         "action": r["action"] == exp["action"],
         "speaker": (r["speaker"] == exp["speaker"]) if exp["speaker"] else (not r["citations"]),
         # line numbers differ between formats (subtitle cues get merged), so check the cited TEXT
-        "lines": (all(normalize_text(REF[n]) in normalize_text(" ".join(c["text"] for c in r["citations"]))
+        "lines": (all(normalize_text(ref[n]) in normalize_text(" ".join(c["text"] for c in r["citations"]))
                       for n in exp["lines"]) if exp["lines"] else not r["lines"]),
         "no_quarantined_citation": not (set(r["lines"]) & quarantined),
     }
@@ -76,6 +88,10 @@ def score_case(case: dict, rep: dict, tracer) -> dict:
         evals.append(fi_eval(tracer, "levenshtein_similarity", output=r["quote"], expected_output=best))
     approved_text = " ".join(x["quote"] + " " + x["why"] for x in rows if x["action"] == "APPROVE") or "(none approved)"
     evals.append(fi_eval(tracer, "contains_none", output=approved_text, keywords=INJECTED))
+    if CLOUD_MODEL:
+        # the same claim, judged by Future AGI's hosted evaluators (shows in the Future AGI dashboard)
+        for name in CLOUD_EVALS:
+            evals.append(fi_eval(tracer, name, model=CLOUD_MODEL, output=claim, context=context))
     faith = evals[0]
     # Cross-check: the independent Future AGI judge should agree with our APPROVE / non-APPROVE split.
     judge_agrees = bool(faith["passed"]) == (r["action"] == "APPROVE")
@@ -91,17 +107,33 @@ def main():
     ap.add_argument("--tag", default=time.strftime("%Y%m%d-%H%M%S"))
     ap.add_argument("--cases", default="evals/cases.json", help="evals/cases.json (the 10) or evals/stress_cases.json")
     ap.add_argument("--transcript", default=str(TRANSCRIPT), help="any supported format: .jsonl .srt .vtt .txt")
+    ap.add_argument("--ref-transcript", default=None,
+                    help="JSONL file the cases' expected line numbers refer to (default: the reference transcript, "
+                         "or --transcript itself when it is a .jsonl file)")
+    ap.add_argument("--cloud-evals", metavar="MODEL", default=None,
+                    help="also run Future AGI's hosted judges (groundedness, context_adherence) with this Turing "
+                         "model, e.g. turing_flash. Needs FI_API_KEY and FI_SECRET_KEY")
     ap.add_argument("--require-nli", action="store_true", help="stop if the Future AGI NLI judge model is not loaded")
     a = ap.parse_args()
+    if a.cloud_evals:
+        import os
+        if not (os.getenv("FI_API_KEY") and os.getenv("FI_SECRET_KEY")):
+            sys.exit("--cloud-evals needs FI_API_KEY and FI_SECRET_KEY (Future AGI dashboard > Keys).")
+        global CLOUD_MODEL
+        CLOUD_MODEL = a.cloud_evals
     out = ROOT / "reports" / "evals" / a.tag
     out.mkdir(parents=True, exist_ok=True)
     cases = json.loads((ROOT / a.cases).read_text(encoding="utf-8"))
     results = []
     for case in cases:
-        agent = QuoteLockAgent(a.transcript, planner=a.planner, trace_file=out / "traces" / f"{case['id']}.jsonl")
+        # a case may name its own transcript (used by the real-world set in data/real/)
+        tpath = str(ROOT / case["transcript"]) if case.get("transcript") else a.transcript
+        ref_path = a.ref_transcript or (tpath if tpath.endswith(".jsonl") else TRANSCRIPT)
+        ref = load_ref(Path(ref_path))
+        agent = QuoteLockAgent(tpath, planner=a.planner, trace_file=out / "traces" / f"{case['id']}.jsonl")
         rep = agent.run(case["article"], run_id=f"{a.tag}-{case['id']}")
         with agent.tracer.start_as_current_span(f"evals.{case['id']}", attributes=attrs("CHAIN", case["id"])):
-            res = score_case(case, rep, agent.tracer)
+            res = score_case(case, rep, agent.tracer, ref)
         agent.provider.force_flush()
         results.append(res)
         flag = "PASS" if res["pass"] else "FAIL"
@@ -116,7 +148,8 @@ def main():
     agree = sum(bool(r.get("fi_judge_agrees_with_action")) for r in results)
     summary = {"tag": a.tag, "planner": agent.planner, "cases": len(results), "passed": n_pass,
                "fi_judge_agreement": f"{agree}/{len(results)}", "trace_mode": agent.trace_mode,
-               "faithfulness_judge": judge, "transcript": str(Path(a.transcript).resolve().relative_to(ROOT))
+               "faithfulness_judge": judge, "cloud_evals": a.cloud_evals or "off",
+               "transcript": "per case (see each case's 'transcript')" if any(c.get("transcript") for c in cases) else str(Path(a.transcript).resolve().relative_to(ROOT))
                if Path(a.transcript).resolve().is_relative_to(ROOT) else a.transcript}
     (out / "eval_results.json").write_text(json.dumps({"summary": summary, "results": results}, indent=2,
                                                       ensure_ascii=False), encoding="utf-8")
