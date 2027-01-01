@@ -7,3 +7,9 @@ reports/web/
 node_modules/
 .omega/
 reports/omega/
+
+# run state and outputs from `python -m quote_lock check` (regenerate them; don't commit them)
+reports/journal/
+reports/traces/
+reports/run-*.json
+reports/run-*.md
