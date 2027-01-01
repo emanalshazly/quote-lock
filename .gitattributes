@@ -1,3 +1,5 @@
-# GitHub counts the largest file as the repository language. This is a demo page,
-# not the project's language: keep it out of the language stats so the repo reads as Python.
+# GitHub picks the repository language from the largest files. This project is Python:
+# the HTML here is a demo page and generated trace exports, not source code.
+
 quote_lock/web_page.html linguist-detectable=false
+reports/**/*.html linguist-generated=true linguist-vendored
