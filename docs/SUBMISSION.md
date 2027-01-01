@@ -26,7 +26,7 @@ Deadline (extended by the organizers' 1 Jan email): 15 Jan 2027, 11:59 PM IST (9
 
 - Push only this folder. It holds no keys; `.env` is git-ignored. Nothing from the paid Agensi Quote Lock skill is in it (all code and data written fresh for this repo).
 - `reports/demo/` holds one full-article run and its trace (committed as the full-run trace for the bonus).
-- License: none is included, so by default nobody may reuse the code. Add one only if you want to.
+- License: MIT, in `LICENSE`, copyright 2027 Iman El-Shazly. Anyone may reuse the code with attribution.
 
 ## Not verified yet
 
